@@ -1,3 +1,4 @@
+# v2
 name: sync-years
 on:
   workflow_dispatch:
