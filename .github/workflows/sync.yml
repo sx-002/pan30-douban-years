@@ -1,4 +1,4 @@
-# v3
+# v4
 name: sync-years
 on:
   workflow_dispatch:
@@ -13,7 +13,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Download pages
-        run: curl -fsSL --retry 3 https://pan30.com/ghdata/pan30-years.tar.gz | tar -xz --strip-components=1 -C .
+        run: |
+          rm -rf years README.md
+          curl -fsSL --retry 3 https://pan30.com/ghdata/pan30-years.tar.gz | tar -xz --strip-components=1 -C .
       - name: Commit
         run: |
           git config user.name "pan30-bot"
